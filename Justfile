@@ -10,11 +10,15 @@ project := "SuperNorma"
 default:
     @just --list --unsorted
 
-# Build (AffineScript via affinescript compile)
+# Build the pinned AffineScript compiler into .affinescript/ (once)
+setup-compiler:
+    scripts/install-affinescript.sh
+
+# Build src/Mod.affine to build/Mod.bun.js (the package entry point)
 build:
     bun run build
 
-# Test
+# Compile and run every *_test.affine suite under bun
 test:
     bun run test
 

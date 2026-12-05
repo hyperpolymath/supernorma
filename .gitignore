@@ -84,3 +84,6 @@ deps/
 .cache/
 build/
 dist/
+
+# Pinned AffineScript compiler (scripts/install-affinescript.sh)
+/.affinescript/

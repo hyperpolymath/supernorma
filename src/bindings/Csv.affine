@@ -5,6 +5,7 @@
 module Csv;
 
 use prelude::{map, filter};
+use string::{split};
 
 pub type Options = {
   skipFirstRow: Bool

@@ -36,8 +36,8 @@ pub fn calculatePensionProjectionWith(pension: Pension, currentAge: Int, annualG
   if yearsToRetirement <= 0 {
     pension.amount
   } else {
-    let futureValue = pension.amount * pow_float(1.0 + annualGrowthRate, to_float(yearsToRetirement));
-    to_float(round(futureValue * 100.0)) / 100.0
+    let futureValue = pension.amount * pow_float(1.0 + annualGrowthRate, float(yearsToRetirement));
+    float(round(futureValue * 100.0)) / 100.0
   }
 }
 
@@ -46,5 +46,5 @@ pub fn calculatePensionProjection(pension: Pension, currentAge: Int) -> Float {
 }
 
 pub fn calculateTotalSavings(records: [FinancialRecord]) -> Float {
-  fold(records, 0.0, |total, record| total + record.savings)
+  fold(records, 0.0, |acc, r| acc + r.savings)
 }

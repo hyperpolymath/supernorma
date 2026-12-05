@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": "./src/Mod.affine",
+  "exports": "./build/Mod.bun.js",
   "scripts": {
-    "build": "affinescript compile src/Mod.affine -o build/Mod.wasm",
-    "test": "affinescript compile tests/unit/Mod_test.affine -o build/Mod_test.wasm",
-    "test:unit": "affinescript compile tests/unit/Mod_test.affine -o build/Mod_test.wasm",
-    "test:integration": "affinescript compile tests/integration/Config_test.affine -o build/Config_test.wasm"
+    "setup:compiler": "scripts/install-affinescript.sh",
+    "build": "mkdir -p build && scripts/affinescript.sh compile src/Mod.affine -o build/Mod.bun.js",
+    "test": "scripts/test.sh all",
+    "test:unit": "scripts/test.sh unit",
+    "test:integration": "scripts/test.sh integration",
+    "clean": "rm -rf build"
   },
   "license": "MPL-2.0"
 }

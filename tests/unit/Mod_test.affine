@@ -9,11 +9,11 @@ use Mod::{FinancialRecord, Pension, version, projectName, calculateNetIncome, is
 use Assert::{assertEquals};
 
 fn rec(income: Float, expenses: Float, savings: Float) -> FinancialRecord {
-  { income: income, expenses: expenses, savings: savings }
+  #{ income: income, expenses: expenses, savings: savings }
 }
 
 fn pension(amount: Float, drawdownAge: Int) -> Pension {
-  { amount: amount, drawdownAge: drawdownAge }
+  #{ amount: amount, drawdownAge: drawdownAge }
 }
 
 fn test_exports() -> () {

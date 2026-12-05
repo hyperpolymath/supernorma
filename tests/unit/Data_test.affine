@@ -7,9 +7,10 @@ module Data_test;
 use Runtime::{readTextFile};
 use Assert::{assertEquals, assertArrayIncludes};
 use Csv::{parse, parseAsRecords};
+use prelude::{Option, Some, None};
 
 fn headersOf(path: String) -> [String] {
-  let rows = parse(readTextFile(path), { skipFirstRow: false });
+  let rows = parse(readTextFile(path), #{ skipFirstRow: false });
   assertEquals(len(rows) >= 2, true, "Should have at least 2 rows (header + data)");
   rows[0]
 }
