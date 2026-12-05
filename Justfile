@@ -10,7 +10,7 @@ project := "SuperNorma"
 default:
     @just --list --unsorted
 
-# Build (ReScript via bun run)
+# Build (AffineScript via affinescript compile)
 build:
     bun run build
 
@@ -20,10 +20,9 @@ test:
 
 # Clean
 clean:
-    bun run clean
+    rm -rf build
 
-# Format (nothing to format: project is ReScript-authored, no hand-written
-# JS/TS/JSON/MD exists under src/ or tests/ -- see rescript-bun-ci.yml)
+# Format (nothing to format: project is AffineScript-authored)
 fmt:
     @echo "Nothing to format: no hand-written JS/TS under src/ or tests/"
 
@@ -42,7 +41,7 @@ doctor:
     @command -v just >/dev/null 2>&1 && echo "  [OK] just" || echo "  [FAIL] just not found"
     @command -v git >/dev/null 2>&1 && echo "  [OK] git" || echo "  [FAIL] git not found"
     @echo "Checking for hardcoded paths..."
-    @grep -rn '$HOME\|$ECLIPSE_DIR' --include='*.rs' --include='*.ex' --include='*.res' --include='*.gleam' --include='*.sh' . 2>/dev/null | head -5 || echo "  [OK] No hardcoded paths"
+    @grep -rn '$HOME\|$ECLIPSE_DIR' --include='*.rs' --include='*.ex' --include='*.gleam' --include='*.sh' . 2>/dev/null | head -5 || echo "  [OK] No hardcoded paths"
     @echo "Diagnostics complete."
 
 # Auto-repair common issues

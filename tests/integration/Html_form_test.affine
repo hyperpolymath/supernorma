@@ -4,4 +4,28 @@
 
 module Html_form_test;
 
-// TODO: Complete semantic implementation
+use Runtime::{readTextFile};
+use Assert::{assertNonEmpty, assertStringIncludes};
+
+fn test_webform() -> () {
+  let content = readTextFile("ui/webform.html");
+  assertStringIncludes(content, "<!DOCTYPE html>", "Should have DOCTYPE");
+  assertStringIncludes(content, "<html>", "Should have html tag");
+  assertStringIncludes(content, "</html>", "Should close html tag");
+  assertStringIncludes(content, "<form>", "Should have form tag");
+  assertStringIncludes(content, "</form>", "Should close form tag");
+  assertStringIncludes(content, "Income", "Should have Income label");
+  assertStringIncludes(content, "type='number'", "Should have number input");
+  assertStringIncludes(content, "Expenses", "Should have Expenses label");
+  assertStringIncludes(content, "type='submit'", "Should have submit button");
+  assertStringIncludes(content, "SuperNorma", "Should reference SuperNorma");
+}
+
+fn test_style() -> () {
+  assertNonEmpty(readTextFile("ui/style.css"), "Should be able to read style.css");
+}
+
+fn main() -> () {
+  test_webform();
+  test_style();
+}

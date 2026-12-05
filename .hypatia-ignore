@@ -20,17 +20,4 @@
 # grow.
 #
 # Inventory taken 2026-08-06 across all 424 estate repositories.
-# Files covered: 12 rescript
 
-cicd_rules/banned_language_file:src/Mod.res
-cicd_rules/banned_language_file:src/UI.res
-cicd_rules/banned_language_file:src/bindings/Assert.res
-cicd_rules/banned_language_file:src/bindings/Csv.res
-cicd_rules/banned_language_file:src/bindings/Runtime.res
-cicd_rules/banned_language_file:src/bindings/Testing.res
-cicd_rules/banned_language_file:tests/integration/Config_test.res
-cicd_rules/banned_language_file:tests/integration/Html_form_test.res
-cicd_rules/banned_language_file:tests/unit/Data_test.res
-cicd_rules/banned_language_file:tests/unit/Dax_test.res
-cicd_rules/banned_language_file:tests/unit/Mod_test.res
-cicd_rules/banned_language_file:tests/unit/Ui_test.res

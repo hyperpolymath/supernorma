@@ -4,4 +4,57 @@
 
 module Mod_test;
 
-// TODO: Complete semantic implementation
+use Mod::{FinancialRecord, Pension, version, projectName, calculateNetIncome, isSurplus,
+         calculatePensionProjection, calculatePensionProjectionWith, calculateTotalSavings};
+use Assert::{assertEquals};
+
+fn rec(income: Float, expenses: Float, savings: Float) -> FinancialRecord {
+  { income: income, expenses: expenses, savings: savings }
+}
+
+fn pension(amount: Float, drawdownAge: Int) -> Pension {
+  { amount: amount, drawdownAge: drawdownAge }
+}
+
+fn test_exports() -> () {
+  assertEquals(version, "0.1.0", "VERSION should be 0.1.0");
+  assertEquals(projectName, "SuperNorma", "PROJECT_NAME should be SuperNorma");
+}
+
+fn test_net_income() -> () {
+  assertEquals(calculateNetIncome(rec(5000.0, 3000.0, 2000.0)), 2000.0, "Net income should be 2000");
+  assertEquals(calculateNetIncome(rec(3000.0, 4000.0, 0.0)), -1000.0, "Net income should be -1000");
+  assertEquals(calculateNetIncome(rec(3000.0, 3000.0, 0.0)), 0.0, "Net income should be 0");
+}
+
+fn test_is_surplus() -> () {
+  assertEquals(isSurplus(rec(5000.0, 3000.0, 2000.0)), true, "Should be a surplus");
+  assertEquals(isSurplus(rec(3000.0, 4000.0, 0.0)), false, "Should be a deficit");
+  assertEquals(isSurplus(rec(3000.0, 3000.0, 0.0)), false, "Break-even should not be surplus");
+}
+
+fn test_total_savings() -> () {
+  let records = [rec(4000.0, 2500.0, 1500.0), rec(3500.0, 2000.0, 1500.0), rec(5000.0, 3000.0, 2000.0)];
+  assertEquals(calculateTotalSavings(records), 5000.0, "Total savings should be 5000");
+  assertEquals(calculateTotalSavings([]), 0.0, "Empty array should return 0");
+  assertEquals(calculateTotalSavings([rec(4000.0, 2500.0, 1500.0)]), 1500.0, "Single record savings should be 1500");
+}
+
+fn test_pension_projection() -> () {
+  let dflt = calculatePensionProjection(pension(100000.0, 65), 55);
+  assertEquals(dflt > 160000.0, true, "Projection should show growth");
+  assertEquals(dflt < 165000.0, true, "Projection should be reasonable");
+  let custom = calculatePensionProjectionWith(pension(200000.0, 65), 60, 0.04);
+  assertEquals(custom > 240000.0, true, "Projection should show growth");
+  assertEquals(custom < 250000.0, true, "Projection should be reasonable");
+  assertEquals(calculatePensionProjection(pension(150000.0, 65), 65), 150000.0, "Should return current amount at retirement");
+  assertEquals(calculatePensionProjection(pension(50000.0, 62), 70), 50000.0, "Should return current amount past retirement");
+}
+
+fn main() -> () {
+  test_exports();
+  test_net_income();
+  test_is_surplus();
+  test_total_savings();
+  test_pension_projection();
+}

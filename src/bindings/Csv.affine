@@ -4,4 +4,47 @@
 
 module Csv;
 
-// TODO: Complete semantic implementation
+use prelude::{map, filter};
+
+pub type Options = {
+  skipFirstRow: Bool
+}
+
+pub fn splitLines(text: String) -> [String] {
+  filter(map(split(text, "\n"), |line| trim(line)), |line| line != "")
+}
+
+pub fn splitRow(line: String) -> [String] {
+  map(split(line, ","), |cell| trim(cell))
+}
+
+pub fn parse(text: String, options: Options) -> [[String]] {
+  let rows = map(splitLines(text), splitRow);
+  if options.skipFirstRow {
+    rows[1:]
+  } else {
+    rows
+  }
+}
+
+/// Rows keyed by the header row. Fewer than two lines yields no records.
+/// A cell missing from a short row is omitted from that record.
+pub fn parseAsRecords(text: String) -> [[(String, String)]] {
+  let rows = map(splitLines(text), splitRow);
+  if len(rows) < 2 {
+    []
+  } else {
+    let headers = rows[0];
+    map(rows[1:], |row| recordOf(headers, row))
+  }
+}
+
+fn recordOf(headers: [String], row: [String]) -> [(String, String)] {
+  let mut record = [];
+  let mut i = 0;
+  while i < len(headers) && i < len(row) {
+    record = record ++ [(headers[i], row[i])];
+    i = i + 1;
+  }
+  record
+}
