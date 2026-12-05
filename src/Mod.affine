@@ -4,4 +4,47 @@
 
 module Mod;
 
-// TODO: Complete semantic implementation
+use prelude::{fold};
+
+pub type FinancialRecord = {
+  income: Float,
+  expenses: Float,
+  savings: Float
+}
+
+pub type Pension = {
+  amount: Float,
+  drawdownAge: Int
+}
+
+pub const version: String = "0.1.0";
+pub const projectName: String = "SuperNorma";
+
+pub fn calculateNetIncome(record: FinancialRecord) -> Float {
+  record.income - record.expenses
+}
+
+pub fn isSurplus(record: FinancialRecord) -> Bool {
+  record.income > record.expenses
+}
+
+/// Default annual growth rate used when the caller gives none.
+pub const defaultGrowthRate: Float = 0.05;
+
+pub fn calculatePensionProjectionWith(pension: Pension, currentAge: Int, annualGrowthRate: Float) -> Float {
+  let yearsToRetirement = pension.drawdownAge - currentAge;
+  if yearsToRetirement <= 0 {
+    pension.amount
+  } else {
+    let futureValue = pension.amount * pow_float(1.0 + annualGrowthRate, float(yearsToRetirement));
+    float(round(futureValue * 100.0)) / 100.0
+  }
+}
+
+pub fn calculatePensionProjection(pension: Pension, currentAge: Int) -> Float {
+  calculatePensionProjectionWith(pension, currentAge, defaultGrowthRate)
+}
+
+pub fn calculateTotalSavings(records: [FinancialRecord]) -> Float {
+  fold(records, 0.0, |acc, r| acc + r.savings)
+}

@@ -4,4 +4,58 @@
 
 module Data_test;
 
-// TODO: Complete semantic implementation
+use Runtime::{readTextFile};
+use Assert::{assertEquals, assertArrayIncludes};
+use Csv::{parse, parseAsRecords};
+use prelude::{Option, Some, None};
+
+fn headersOf(path: String) -> [String] {
+  let rows = parse(readTextFile(path), #{ skipFirstRow: false });
+  assertEquals(len(rows) >= 2, true, "Should have at least 2 rows (header + data)");
+  rows[0]
+}
+
+fn lookup(record: [(String, String)], key: String) -> String {
+  let mut found = "";
+  for pair in record {
+    let (k, v) = pair;
+    if k == key {
+      found = v;
+    }
+  }
+  found
+}
+
+fn test_template() -> () {
+  let headers = headersOf("workbook/template.csv");
+  assertArrayIncludes(headers, ["Income", "Expenses", "Savings"], "Should have Income, Expenses and Savings columns");
+  for record in parseAsRecords(readTextFile("workbook/template.csv")) {
+    for pair in record {
+      let (_, value) = pair;
+      match parse_float(value) {
+        Some(_) => (),
+        None => panic("Value '" ++ value ++ "' should be a valid number")
+      }
+    }
+  }
+}
+
+fn test_pensions() -> () {
+  let headers = headersOf("workbook/pensions_model.csv");
+  assertArrayIncludes(headers, ["Type", "Amount"], "Should have Type and Amount columns");
+  let validTypes = ["DB", "DC", "SIPP", "ISA", "State"];
+  for record in parseAsRecords(readTextFile("workbook/pensions_model.csv")) {
+    assertArrayIncludes(validTypes, [lookup(record, "Type")], "Pension type should be valid");
+  }
+}
+
+fn test_income() -> () {
+  let headers = headersOf("data/sample_input/income_example.csv");
+  assertArrayIncludes(headers, ["Income Source", "Amount"], "Should have Income Source and Amount columns");
+}
+
+fn main() -> () {
+  test_template();
+  test_pensions();
+  test_income();
+}

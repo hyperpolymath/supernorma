@@ -4,4 +4,8 @@
 
 module Runtime;
 
-// TODO: Complete semantic implementation
+use Bun::{bun_read_text_file};
+
+pub fn readTextFile(path: String) -> String {
+  bun_read_text_file(path)
+}
