@@ -4,4 +4,24 @@
 
 module Assert;
 
-// TODO: Complete semantic implementation
+use testing::{assert, assert_eq};
+use string::{contains};
+use prelude::{contains as arrayContains};
+
+pub fn assertEquals<T>(actual: T, expected: T, msg: String) -> () {
+  assert_eq(actual, expected, msg)
+}
+
+pub fn assertNonEmpty(actual: String, msg: String) -> () {
+  assert(len(actual) > 0, msg)
+}
+
+pub fn assertStringIncludes(actual: String, expected: String, msg: String) -> () {
+  assert(contains(actual, expected), msg)
+}
+
+pub fn assertArrayIncludes(actual: [String], expected: [String], msg: String) -> () {
+  for item in expected {
+    assert(arrayContains(actual, item), msg);
+  }
+}

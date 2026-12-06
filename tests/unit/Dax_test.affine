@@ -4,4 +4,43 @@
 
 module Dax_test;
 
-// TODO: Complete semantic implementation
+use Runtime::{readTextFile};
+use Assert::{assertEquals, assertStringIncludes};
+use string::{split};
+
+fn countChar(str: String, ch: String) -> Int {
+  len(split(str, ch)) - 1
+}
+
+fn test_measures() -> () {
+  let content = readTextFile("dax/measures.dax");
+  assertStringIncludes(content, "TotalSavings", "Should define TotalSavings measure");
+  assertStringIncludes(content, "NetIncome", "Should define NetIncome measure");
+  assertStringIncludes(content, "SUM", "Should use SUM function");
+  assertStringIncludes(content, "Expenses", "Should reference Expenses");
+  assertStringIncludes(content, "'Finance'", "Should reference Finance table");
+}
+
+fn test_columns() -> () {
+  let content = readTextFile("dax/columns.dax");
+  assertStringIncludes(content, "IsSurplus", "Should define IsSurplus column");
+  assertStringIncludes(content, "IF", "Should use IF function");
+  assertStringIncludes(content, "NetIncome", "Should reference NetIncome measure");
+  assertStringIncludes(content, "TRUE()", "Should return TRUE() for surplus");
+  assertStringIncludes(content, "FALSE()", "Should return FALSE() for deficit");
+}
+
+fn test_syntax() -> () {
+  let measures = readTextFile("dax/measures.dax");
+  let columns = readTextFile("dax/columns.dax");
+  assertEquals(countChar(measures, "("), countChar(measures, ")"), "Parentheses should be balanced");
+  assertEquals(countChar(columns, "("), countChar(columns, ")"), "Parentheses should be balanced");
+  assertEquals(countChar(measures, "["), countChar(measures, "]"), "Brackets should be balanced");
+  assertEquals(countChar(measures, "'") % 2, 0, "Single quotes should be balanced");
+}
+
+fn main() -> () {
+  test_measures();
+  test_columns();
+  test_syntax();
+}

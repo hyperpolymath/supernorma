@@ -37,9 +37,8 @@ erl_crash.dump
 *.jl.mem
 /Manifest.toml
 
-# ReScript
-/lib/
-/.bsb.lock
+# AffineScript build output
+/build/
 
 # Python (SaltStack only)
 __pycache__/
@@ -85,3 +84,6 @@ deps/
 .cache/
 build/
 dist/
+
+# Pinned AffineScript compiler (scripts/install-affinescript.sh)
+/.affinescript/

@@ -38,24 +38,26 @@ link:TOPOLOGY.md[TOPOLOGY.md] for an honest component-by-component status.
 
 [source,bash]
 ----
-# Install dependencies
-bun install
+# Build the pinned AffineScript compiler (once; needs OCaml and dune,
+# see scripts/install-affinescript.sh)
+just setup-compiler
 
-# Build ReScript
-bun run build
+# Build src/Mod.affine to build/Mod.bun.js, the package entry point
+just build
 
-# Run tests
-bun run test
+# Compile and run every test suite under bun
+just test
 ----
 
 == Layout
 
 [cols="1,3"]
 |===
-| `src/Mod.res` | Financial calculation kernels (the real core)
-| `src/UI.res` | Web-form DOM hook
-| `src/bindings/` | Thin ReScript bindings for Bun/Node runtime APIs
-| `tests/` | Unit and integration tests (bun:test over compiled ReScript)
+| `src/Mod.affine` | Financial calculation kernels (the real core)
+| `src/UI.affine` | Web-form DOM hook (stub)
+| `src/bindings/` | AffineScript helpers: CSV parsing, file reading, assertions
+| `tests/` | Unit and integration suites, compiled to Bun ES modules by `scripts/test.sh`
+| `scripts/` | Compiler setup (`install-affinescript.sh`), wrapper and test runner
 | `dax/` | Power BI DAX measures and columns
 | `workbook/`, `data/` | CSV templates and sample input
 | `advisor/` | LLM advisor system prompt (not yet wired)

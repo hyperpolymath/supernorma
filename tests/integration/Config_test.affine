@@ -4,4 +4,34 @@
 
 module Config_test;
 
-// TODO: Complete semantic implementation
+use Runtime::{readTextFile};
+use Assert::{assertNonEmpty, assertStringIncludes};
+
+fn test_package_json() -> () {
+  let content = readTextFile("package.json");
+  assertStringIncludes(content, "\"name\": \"@hyperpolymath/supernorma\"", "Project name should be @hyperpolymath/supernorma");
+  assertStringIncludes(content, "\"version\"", "Should have version");
+  assertStringIncludes(content, "\"test\"", "Should have test script");
+}
+
+fn test_guix() -> () {
+  let content = readTextFile("guix.scm");
+  assertStringIncludes(content, "(name \"supernorma\")", "Should define the supernorma package");
+  assertStringIncludes(content, "(package", "Should have package definition");
+  assertStringIncludes(content, "SPDX-License-Identifier", "Should have SPDX header");
+}
+
+fn test_rsr_files() -> () {
+  assertStringIncludes(readTextFile(".machine_readable/6a2/STATE.a2ml"), "supernorma", "Should reference project");
+  assertStringIncludes(readTextFile(".machine_readable/6a2/META.a2ml"), "supernorma", "Should reference project");
+  assertStringIncludes(readTextFile(".machine_readable/6a2/ECOSYSTEM.a2ml"), "supernorma", "Should reference project");
+  assertNonEmpty(readTextFile("RSR_COMPLIANCE.adoc"), "Should be able to read RSR_COMPLIANCE.adoc");
+  assertNonEmpty(readTextFile("SECURITY.adoc"), "Should be able to read SECURITY.adoc");
+  assertNonEmpty(readTextFile("LICENSE"), "Should be able to read LICENSE");
+}
+
+fn main() -> () {
+  test_package_json();
+  test_guix();
+  test_rsr_files();
+}
